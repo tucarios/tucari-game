@@ -22,5 +22,4 @@ COPY files /
 COPY build.sh /tmp/build.sh
 RUN chmod +x /tmp/build.sh && /tmp/build.sh && rm -f /tmp/build.sh
 
-# 3) sela a imagem (commit do container ostree)
-RUN ostree container commit
+# (imagem derivada já é válida — sem passo de commit ostree, que é deprecado)
