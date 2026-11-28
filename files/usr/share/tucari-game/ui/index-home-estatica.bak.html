@@ -1,0 +1,203 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+:root{--lar:#F47A20;--lar2:#ff9a44;--ciano:#35e6ea;--viol:#9a8bff;--ink:#eef3fc;--mut:#b2c0d8;--mut2:#7384a2;
+  --vidro:rgba(16,26,46,.5);--linha:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{width:1920px;height:1080px;overflow:hidden;color:var(--ink);font-family:"Noto Sans","Segoe UI",system-ui,sans-serif;background:#05060f;position:relative;-webkit-font-smoothing:antialiased}
+svg{display:block}
+.heroart{position:absolute;inset:0;width:1920px;height:1080px}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.42}
+.vinheta{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 80% at 60% 20%,transparent 42%,#05060fcc 100%),
+  linear-gradient(90deg,#05060fe6 0%,#05060faa 34%,transparent 62%),
+  linear-gradient(0deg,#05060f 0%,#05060faa 20%,transparent 46%)}
+/* TOP */
+.topo{position:absolute;top:0;left:0;right:0;height:84px;display:flex;align-items:center;gap:30px;padding:0 54px;z-index:6;background:linear-gradient(180deg,#05060fcc,transparent)}
+.logo{display:flex;align-items:center;gap:12px;font-size:23px;letter-spacing:.5px}
+.logo .bico{width:44px;height:44px;border-radius:13px;background:#F5F3ED;padding:5px;display:grid;place-items:center;box-shadow:0 6px 22px #F47A2066,inset 0 1px 0 #fff7}
+.logo .bico svg{width:26px;height:26px;stroke:#2a1400;fill:none;stroke-width:2.1}
+.logo b{font-weight:900}.logo span{font-weight:400;color:var(--mut);margin-left:-1px}
+.sep{width:1px;height:34px;background:var(--linha)}
+.menu{display:flex;gap:4px}
+.menu a{padding:9px 20px;border-radius:12px;color:var(--mut);font-weight:700;font-size:17px;text-decoration:none;position:relative}
+.menu a.on{color:#fff}
+.menu a.on::after{content:"";position:absolute;left:20px;right:20px;bottom:1px;height:3px;border-radius:3px;background:var(--ciano);box-shadow:0 0 12px var(--ciano)}
+.status{margin-left:auto;display:flex;align-items:center;gap:18px;color:var(--mut)}
+.status svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9}
+.status .pad{position:relative}.status .pad .dot{position:absolute;right:-3px;top:-2px;width:8px;height:8px;border-radius:50%;background:#46e383;box-shadow:0 0 9px #46e383}
+.status .hora{color:#fff;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.status .perfil{display:flex;align-items:center;gap:11px;padding-left:6px}
+.status .perfil .av{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ff8fb0,#7a3a9e 60%,#2a1d54);box-shadow:0 0 0 2px #ffffff22}
+.status .perfil b{color:#fff;font-weight:800;font-size:17px}
+/* HERO */
+.hero{position:absolute;left:54px;top:150px;z-index:5;max-width:720px}
+.hero .ey{color:var(--ciano);font-weight:800;font-size:15px;letter-spacing:.26em;text-transform:uppercase;text-shadow:0 0 16px #35e6ea88}
+.hero h1{font-size:82px;font-weight:900;line-height:.9;letter-spacing:-2.5px;margin:14px 0 10px;text-shadow:0 8px 50px #000d}
+.hero .sub{font-size:21px;color:#d4deef;font-weight:500;margin-bottom:26px;text-shadow:0 2px 14px #000a}
+.acoes{display:flex;gap:15px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:11px;font-weight:800;font-size:19px;cursor:pointer;border:0;padding:16px 32px;border-radius:14px}
+.btn svg{width:21px;height:21px}
+.btn.play{background:linear-gradient(180deg,#6ff2f2,#20c6d6);color:#042026;box-shadow:0 12px 34px #22cdd666,inset 0 1px 0 #ffffffaa}
+.btn.play svg{fill:#042026}
+.btn.ghost{background:rgba(20,30,52,.72);color:#fff;backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.hero .inst{display:flex;align-items:center;gap:9px;margin-top:18px;color:var(--mut);font-weight:600;font-size:15px}
+.hero .inst svg{width:18px;height:18px;stroke:#9fd3f0;fill:none;stroke-width:2}
+/* SEÇÃO BAIXA */
+.baixo{position:absolute;left:0;right:0;bottom:62px;z-index:5;padding:0 54px}
+.faixa-tt{display:flex;align-items:center;gap:11px;color:#eef3fc;font-weight:800;font-size:20px;margin:0 0 14px}
+.faixa-tt svg{width:21px;height:21px;stroke:var(--mut);fill:none;stroke-width:1.9}
+/* CARDS VERTICAIS */
+.jogos{display:flex;gap:18px;margin-bottom:22px}
+.card{position:relative;width:230px;height:300px;border-radius:18px;overflow:hidden;flex:0 0 auto;box-shadow:0 16px 34px #0008}
+.card svg.cover{position:absolute;inset:0;width:100%;height:100%}
+.card .plat{position:absolute;top:12px;left:12px;z-index:3;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#000a;backdrop-filter:blur(4px);color:#dfe7f4}
+.card.foco{box-shadow:0 0 0 3px var(--lar),0 24px 56px #F47A2050,0 16px 34px #000b;transform:translateY(-8px) scale(1.035)}
+.card.foco .ph{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#05060f40}
+.card.foco .ph span{width:62px;height:62px;border-radius:50%;background:linear-gradient(180deg,#ff9a44,#F47A20);display:grid;place-items:center;box-shadow:0 10px 28px #F47A2099}
+.card.foco .ph svg{width:26px;height:26px;fill:#2a1400;margin-left:3px}
+/* TILES RICOS */
+.atalhos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{position:relative;display:flex;align-items:center;gap:18px;padding:22px 26px;border-radius:20px;overflow:hidden;cursor:pointer;
+  box-shadow:0 16px 36px #0007,inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08)}
+.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent);pointer-events:none}
+.tile::after{content:"";position:absolute;right:-30px;bottom:-40px;width:150px;height:150px;border-radius:50%;opacity:.35;pointer-events:none;filter:blur(8px)}
+.tile .ic{width:62px;height:62px;border-radius:17px;display:grid;place-items:center;flex:0 0 auto;position:relative;z-index:1}
+.tile .ic svg{width:33px;height:33px;fill:none;stroke-width:2}
+.tile .tx{position:relative;z-index:1}
+.tile h3{font-size:21px;font-weight:800;color:#fff;line-height:1.1}
+.tile p{font-size:13.5px;margin-top:3px;color:rgba(255,255,255,.82)}
+.t-steam{background:linear-gradient(145deg,#24467e 0%,#132040 100%)}
+.t-steam{background:linear-gradient(145deg,#24467e,#132040)}
+.t-steam::after{background:#4a90e0}
+.t-steam .ic{background:radial-gradient(circle at 38% 32%,#6fb0ea,#1f4f8e);box-shadow:0 6px 18px #2a6fc0aa,0 0 26px #3a86e066,inset 0 1px 0 #fff8}
+.t-steam .ic svg{stroke:#eaf5ff}
+.t-emu{background:linear-gradient(145deg,#4a327e,#271b4a)}
+.t-emu::after{background:#9a7bff}
+.t-emu .ic{background:radial-gradient(circle at 38% 32%,#b79cff,#6a45c0);box-shadow:0 6px 18px #7a4fd0aa,0 0 26px #9a7bff66,inset 0 1px 0 #fff8}
+.t-emu .ic svg{stroke:#f1ecff}
+.t-apps{background:linear-gradient(145deg,#145e74,#0d3040)}
+.t-apps::after{background:#35d0e0}
+.t-apps .ic{background:radial-gradient(circle at 38% 32%,#5fe0ec,#128fa6);box-shadow:0 6px 18px #19a7c0aa,0 0 26px #35d0e066,inset 0 1px 0 #fff8}
+.t-apps .ic svg{stroke:#e6fdff}
+.t-cfg{background:linear-gradient(145deg,#7e4a1e,#3f2710)}
+.t-cfg::after{background:#ff9a44}
+.t-cfg .ic{background:radial-gradient(circle at 38% 32%,#ffb86a,#d9661a);box-shadow:0 6px 18px #d9661aaa,0 0 26px #F47A2077,inset 0 1px 0 #fff8}
+.t-cfg .ic svg{stroke:#fff2e4}
+/* RODAPÉ */
+.rodape{position:absolute;left:0;right:0;bottom:0;height:52px;z-index:6;display:flex;align-items:center;gap:26px;padding:0 54px;background:linear-gradient(0deg,#05060fee,transparent)}
+.dica{display:flex;align-items:center;gap:9px;color:#d4deef;font-weight:700;font-size:15px}
+.dica .b{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px}
+.b.a{background:#46e383;color:#06110a}.b.b{background:#ff5d5d;color:#2a0606}.b.y{background:#ffd13b;color:#2a2206}
+.rodape .fim{margin-left:auto;display:flex;align-items:center;gap:9px;color:var(--mut);font-weight:700;font-size:15px}
+.rodape .fim svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
+/* título estilizado nos cards (logo-like) */
+.ctit{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:16px 16px 15px;font-size:19px;font-weight:800;line-height:1.08;letter-spacing:-.2px;color:#fff;text-shadow:0 2px 10px #000c}
+</style></head><body>
+
+<svg class="heroart" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <radialGradient id="sky" cx="62%" cy="10%" r="90%"><stop offset="0" stop-color="#5a3f8e"/><stop offset=".32" stop-color="#2c2a63"/><stop offset=".62" stop-color="#141637"/><stop offset="1" stop-color="#060814"/></radialGradient>
+  <radialGradient id="pl" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#ffd0a0"/><stop offset=".4" stop-color="#e07d8a"/><stop offset=".74" stop-color="#8e4b86"/><stop offset="1" stop-color="#352256"/></radialGradient>
+  <linearGradient id="ter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c1e58"/><stop offset=".5" stop-color="#241036"/><stop offset="1" stop-color="#100620"/></linearGradient>
+  <linearGradient id="atmo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c0527a" stop-opacity=".45"/><stop offset="1" stop-color="#c0527a" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e07d8a" stop-opacity=".5"/><stop offset="1" stop-color="#e07d8a" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="1920" height="1080" fill="url(#sky)"/>
+ <g fill="#fff"><circle cx="300" cy="150" r="1.6" opacity=".9"/><circle cx="520" cy="90" r="1.1" opacity=".7"/><circle cx="760" cy="200" r="1.3" opacity=".8"/><circle cx="1180" cy="80" r="1.5" opacity=".85"/><circle cx="1500" cy="170" r="1.2" opacity=".7"/><circle cx="1720" cy="110" r="1.6" opacity=".9"/><circle cx="640" cy="330" r="1" opacity=".5"/><circle cx="1620" cy="300" r="1.1" opacity=".6"/><circle cx="880" cy="60" r="1.2" opacity=".7"/></g>
+ <g transform="translate(1270 290)"><circle r="320" fill="url(#glow)"/><ellipse cx="0" cy="40" rx="470" ry="118" fill="none" stroke="#e7a7c0" stroke-width="10" opacity=".3" transform="rotate(-16)"/><circle r="232" fill="url(#pl)"/><clipPath id="pc"><circle r="232"/></clipPath><g clip-path="url(#pc)"><ellipse cx="-30" cy="-60" rx="262" ry="34" fill="#fff" opacity=".1"/><ellipse cx="20" cy="12" rx="262" ry="26" fill="#6a2f66" opacity=".32"/><ellipse cx="-10" cy="74" rx="262" ry="30" fill="#ffc89a" opacity=".16"/><circle cx="-150" cy="-150" r="232" fill="#060814" opacity=".3"/></g><ellipse cx="0" cy="40" rx="470" ry="118" fill="none" stroke="#f0b8cf" stroke-width="6" opacity=".55" transform="rotate(-16)" stroke-dasharray="520 900"/></g>
+ <circle cx="820" cy="240" r="38" fill="#cdd6f0"/><circle cx="810" cy="232" r="38" fill="#8b97c0" opacity=".5"/>
+ <path d="M0 720 L220 600 L420 700 L640 560 L860 690 L1100 580 L1340 700 L1600 600 L1920 700 L1920 1080 L0 1080Z" fill="url(#atmo)" opacity=".5"/>
+ <path d="M0 980 L260 860 L520 940 L760 820 L1060 930 L1360 850 L1660 940 L1920 880 L1920 1080 L0 1080Z" fill="url(#ter)"/>
+ <g transform="translate(560 806)"><ellipse cx="0" cy="96" rx="70" ry="12" fill="#000" opacity=".35"/><g fill="#0b0718"><path d="M-16 92 l-6 -42 q-10 -6 -10 -22 l0 -24 q0 -22 22 -26 l20 -2 l20 2 q22 4 22 26 l0 24 q0 16 -10 22 l-6 42 l-12 0 l-2 -30 l-4 0 l-2 30z"/><path d="M-34 44 q-14 2 -16 24 l-2 22 l10 2 l4 -24 q2 -14 10 -16z"/><path d="M34 44 q14 2 16 24 l2 22 l-10 2 l-4 -24 q-2 -14 -10 -16z"/><circle cx="0" cy="-2" r="22"/></g><path d="M-15 -8 a16 12 0 0 1 30 0 a16 12 0 0 1 -30 0z" fill="#2aa7c8"/><ellipse cx="-6" cy="-11" rx="5" ry="3" fill="#aef0ff"/><circle cx="0" cy="46" r="5" fill="#F47A20"/></g>
+</svg>
+<svg class="grain" viewBox="0 0 300 170" preserveAspectRatio="none"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="300" height="170" filter="url(#n)"/></svg>
+<div class="vinheta"></div>
+
+<div class="topo">
+  <div class="logo"><span class="bico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAQ6UlEQVR42u2be5AcV3XGf+f27K60L9l6rFYSkmzL1tPIhQmvQIgdHGJeNlAFgcIQh4rNM1ERUhgSkhAqFA+bKjtVwSGJTcDg2MGmCFSogKGAmII4CXZhyytZMpbwS6uHH5J29jEzfb/80X27b8+MZGGzWivRrd2dne6e232++53vnHvuHTjZTraTbRab/ao6WjCyLkkdI8BaZJswNgOnI0ZAP5mY8B947LNTffOc/2KN9CUGLZwJA2Rglj+LPAIwQ8pPivwYIHBG9kmTvE+0R/IHNSNx2KQnDB6VcS/GncBWJW5P/1X7mk/HrtozAWVwyQYjYQnihS3020gvxux0YAFST2aRYS55iN5eqyVNV6Mx4sTSDAswDGFYwKBt/HJIugxthptZBql5CiCV9ZoCh4FfWCv9n6kti28TdvuTjdqe5dfuEcfYnhZAA6NrE8OtRbpY4iKwzWADmTUCTDk5MxPkPKpJCmRxBSeyy6H8a5mlMslkeW8mK8ge0wmBJIV7yXLssptogeAc4ByT3mbY1oV96a1TH1h6S8P1/HzBZx9+SqB+KYBs8XNsoDZ0mtClgrcBpwMuN0/RcxcDLwnDQ5pigRP5jyJudDxpoBagnC0ldSI8S6CqTcVr5oxm84Bfk3Qu6JLedPrvJrcsvrH/mgOPH81md+ys2TC/vzb4VuAWwz5q2BrMDDPlD2K5jlh4Lkm5FTISYeGhs6MqLi5NUkYJrPxsfpVFv5is+F/xb+5m2UhJWOU2EobM5Dfh9VmTrp/asuR5P7z+N46oxccE0ODohpUGVwLXgs5FuJwvsY25+SZlLpLRICOUwJFZhcsvKLCICWAVS8NlgVJZfxYus1zFs6vCa3bjHJ383tnZsncZ1mvYxeb58gvu3P668ctHk6cF0ODohs3AdaD3mDQcSYxlzyFS7+W9SFsprVbL5JWTy/J4pHB1FcuiRYMcUK5GWGXjr0KBlFG0ZF7BG5RzSMVdFDtzzr0sfAjYaOja4b7Wmw798bIOPI6qQQNL170M6WqZPT+ntUcyhHl5JbUe1pyxxs7dvImVy0eZmp5k5wO7uGfb/Ty6Zx+kKXl4MhKZy+W3wIRSrKJoVSJlMTvDyCi+NAOp6rqFGip/E2Qr0nIFFcxOaTniqqTZmAa+fkwADYxueAnStYKzC+JiZubw3rN0ZLFd9ntv1Zve8BpWrlhmvb09eHlNTk+z8/7d/OM/3WQ33/pNpmcaWK3HemrzkA6rYH0FB3VyKjhJ4W1WCHKbV0c6nWMvQ+Rxz1z+8WIows1UDIAMQyuc2acmt4w80n/Nvv8Oz9HVxQZG1p+FdCVwdnFjySSPl2fV6pW65jMf40+2XM4Zpz1HPT2JQHJmDMyfx/M2b+TTH7+CKz74Xg0ML0AY8sIF88zyaF5YatFv0I4KXpkdUsmySOTKgJYLYMSlcCaHm4jAJsDnHWWSsM6hP6tvWXLqEQEaWLphMcYngZcWD5drreStpybb8u6326t/5zy5JBv7J2ZajD0xw86DDepNj/cpAwP9vO8PLuGNr72AVmOK1vQktaTHzCXtEFhgTJFLEwJeJiV5bmOmCLXCqmBbUJ/QQzYumQAp+5MzNcMlo5IsiycKsVfpq5z5S7oCNLh0XWLoXcDFJWWzkJNFXqdzzzmH17/qlZgyibv/YIu/vecwV951kE/f+STXbz/MvikPEv39/faOt7yeNaevhMd3kNQcloQYlHVpwRDLVdwVhgWfRo4QhGRmysGUGZhzeTqtAmQrM6igPIFXsiJo5iPk8uu8QF5m1mvYOye2LFnVqUHmXijpXdnxkLVI8cv5L3+pRkYWg8RjMylf2XGI+55o4vKn+vGj0/Q6uHTdML1K2bj+TC684Dzbesf3SPdO4JszWCKyJwoQBClQZFMW1nNHysU40w9zQZIALzUfE+khmUusmIJkCXZwJws+ZRmZshBWSaModEre+7PT1F4LfK4AaHB0fb/g/cDKHPEoWmQqXas5zjxzFS4x5D0PTTS47+AMcllmj0Qq2PZEg8PNVIvnJfT19dqGtWsMMH9YpFNNM1KsknVY9uDxlIMQhlU+RNCNUrFECukhR1o3UhdNSFCANZ8QhsMhtY6kOkvWc45KMqthdvG+tyy8MWbQbyK9uui+TSHNDJf04CzJvNlDn3PMd45pXyYeBszvcdRcboUXrWaapWe1Gq6WgPcgH2XGYOaMYnCjW2e0UswEFZliftBhuMqcw3J3NZMRaVM5R8xJai4k31KRg2bdPNdJ613Gng3zJd4BnEIUFNsgotlosnPnLtKWRxirh3p53qL5mDfkM4dOnOPshX0M1jI/mGm22LHrkYzgaUox/zArOw6ybVEGXRoRrrZAKiu0UUFhlIe46gxMVlW6IG4h2w4vymJA+d5kskVO9qJa7q2bgfPLUcvHrsp4fKvJj35yB08eehsLTz2F/h5445oBcJ6dB5v0Ose5S+bx6lX9JPkt79u5i+/f/hNgOfhUJUKVrsusN05pCnYVw6rc+S2e8AkzoRBxVP5RkbyrvFeRYIROcJUnIOdcr8Rzg4v9FmgpeXlC0ROVzZPUEn56zzb+7bbv8/Y3vx4vsXwg4bJNCzg443FmnNrrSPInrU9O84Wv3Mp9O3Zo8IyVwINBRaIW5dHxvLzMBduy6SycKzhcpCUKEazsWsriYAX+0GOFotUBy/MuTqv1L92wAHQeRdYa/Dv+OAXkk5PTXHn13zO6eAmvePmv42qOecC8/qS0yIzJySn+4Ys387VvfIck6cG7RM2ZJs6nmCtLN6HnMvqUoJmVs9XyGsUWlpyIeop4ZGFyUrGjcMQIy4IUpQd7tLxmaC2wkTY46HhXDucDD+xmy4f+ivdf/vtc9JpXMDqyiKSWgGCm0eD+Xbu57kv/Yjfe/HXqk1PUEqeZ6Rm8zBscRBwyZ2n+kNnIqzQrlF/zOJ1ayFiKyVRRCpFh5pyFmGXyeTpUuLGE8GVxsqPK4suoWPIjDzp1G1i6/j3A1aDewPPq5FHEswKRe7yc9fXN58w1q9i88SytWrmCVtOz44Hd/GzrmD340KPgs/zPOffNeX09b9737gebBx9jHUoXOmfKMgOVzxfS5pDPgTdHE5EIklDCKB3GYZhr7hXpYbyBkZVes+hU8iwtK9kyrwxswzzhnrksWEZbS70nTZmoga0D9VRJaOX8tKPqQKGSjZlptm7dxj33jOFcngLLZylBSQLzviVaHvvw4ykwxgnUasCZFI4ZxlJHcbbY/4VzLiQoecjIaZFNkS3oatrFYU+E5oDV0BFku4ATMrBiHiMq3lzmJvGFeQG9s2Z8gjQHWtR+sNtYV+qi1ThZnoqSjTixMUxZInnitRowPzI6qsSVwLQDBVE2o/azIRRkKVVULD0hWy2fGweziSqUJWwdQHV/V9Tny3ym0Hkv06kr1s9red4A1jSze53T7icf3jY11yAcFSAzWmVuDk+ppaKSa+UTpOrJ4toi6smZyXubL/E+sBd56RHv/Z1Do+u/7eB7vTV27X94ezrXgHQAJDF9xLNRRd3KCE+cJbXVBbtAGEo8IXkzA9WQVgtbjfG6VPbAVIuvDS9bf0Mt4b7Hn0VAOdCRVxbVxdcKkyuFm8rxMtQVkyeDLG9E3hVLxYYkSwRrJa5Ixb82Uv50wfL1K+YamAggdrYbXjE4K7JxRJW1I7wpVp8gX1/JsqOKCxbF9/DhMyX+0nu7YXh043kLl29ImOPmzOxujEDpzkl818NBdazt2kpiVPpeWSSOT9kRbuEE5wu+3PT6o+Fl6wbmFCBhdwOTxZH2lYMIgHhGRvxaOJMqHVhR0BTI5wuZlQ+HBYyKoEnISys8fMKLjw8vW7dwzgAC/QzxUAWFEqzYegIbqkOfL5pYVZTbugkF2Q4wuqAeH5kv+EMvPjm8bO2cgOSQHgbuiiHpbJHrdHWpqFYQZ9Mxl8oyXnS4I6coNysUmYP1SLzTe/vI8Oi6/uMOUH3v9hngu0Azko+oRGtdI1jnsTw0lUxSvrJAtDJxFJDj920zG6wG9l7J3r1g6VnPaFfcLw1Q/voDYAdRvbbN+M4EMvYoi8WoE4NMo32MI118OTpciH8hasL6BVekJBced4Bk078w+Fq3py0QayvrVjPmYjWAdoUqY1lbZThap+po1mVAstuMYPz50Oja048rQJPjuyXsq2A/h7xalhcz4kpoaUCUWnfBrAJSxC0zF+VG7UxSh2MVXYSqQSb1LxT23gWj646LqxUTVdHaCnwBSOMFvY7YUqkYdY60YnSrJ6JlufYTRz/UttiAsEtS7EXHFaDJvTslcQPYTylZVNWEtglEZ6LYblBl3YFKwTxaNu8+CEdqBtgo2KXDoxt6jxtAGUjbHgSuQhykS8bTFYLomHUsGBRMdNbGvUpfXRLrchAqp3KPF4ILPdp4XAHKH+GbmF0H+Ghp1Sqj257eBImwcsU4YFZYmi9ydYc2AjQwNFLA7gsHrBC88rgDVN87Ng26Cvh2VWKq7HjqFbSKjHtUyl07YbomB0cQbCoOaa8ZHF136nEFCKA+PrbH4EMYP43WOsyIw3h7WI8n5oWBIfJIpmJ/RWVGVlx/tKKsuh+TNiFm1c2OuA14Yu/YVtAHgfviBVqiIF8UMzpTo3ZKmXnyHYaq6ku4PNpcUf0kbSJuscyfKuz5cwIQQH182w9lvA9se3XeXi6Fhxq0xT7RLh1Fvpnv3qzoS2R71+ywC+TlRx1w7tCyjbOWEz3lRvLJPdu+B1xm2B0RVzLPi8N9PPzljosqCBZXb9uqKjpahKsCE3bF5O/OkmdozgACqI+P/Qi4FLgZo0m5ZbmS1wQWRLVEA6YMftSjpCExKdgRp6ChHGttHle6Umd2WcVSi4SGZwugYy5pNib2H+gbWvJdoA5swhiMMmkrdmTEQcqsDnzKTH9zcPzeZnNif9o7uORh4AJgoUX5ddvOly7N2rEK/04bdlOjfuDAnAKUgzTdO7TkP4E7gaVgK8B6ouGP/zlksr/GuLo+vr1Y++ofGtnj0TRwvkFv2O/SYXYAKz5d3XYSVL1p2C2N+v5H5hygHCTfmNi/q29o5FuY7cRYBjYClkRFwsfB/gJzn6uPj1WWlWYm9tM7sHibmQ0DL7Bo40kFhcqKSget4pMN4KvN+oEHnxUARUBNNZKBu3t7er4Fdj/GEDACetzgw6DrJsbHun5PtFk/0OwbXHwX2GpgU/RFs9KJKt+b6yih5DwyA6aBf54tgOyZd5G1wdFNi0AvBhrgvz8xvr31lJ9ZtuE5YJ828buChErwCwoV4ls0MbZoU504CHZRfe/YfzyrAXq6bWjZxiUSVwCXAcPFXC64WGUlxOLtNSF6HgIuru/d9oPZeL5j/krmbLXDe8b2Ax8FLgf+S9Aqvl4RvsgSJ1pWltxKBGdvnOd85RKgMbG/1ZjYf2/PwOJ/Bx4FGwZOMbO+AoZCc6LdqABmDbCbmvX9u//PAhRas37gUO/gwjsw9w3Mbjf4Odi4soXNUbIvF4QKS8Bsxszd3JjYNysAHdcllGNp9b07BOwHvtO3evNtSSNNTFoJfMnMXpZflu8ztaMU9X41bc416Ght5hd3a3LPva36+LZdhn0CbDx8TTyazgjk/18CFDcTtwEfAz2Ro6MoAZ+1HX4nDECH946lGNcjPoZ0CPIibuZjs2bHCQMQwMSee5tInwf7iKRHy+8Nzd4W0RMKIICJvdtmMPs80qXAj5E8s5gIPavC/LG2xsR+NeoHHugdHLkdGEK6q1E/8NAz7vhkO9lOtpPtWdb+F8aOLLnbIOQ5AAAAAElFTkSuQmCC" style="width:100%;height:100%;object-fit:contain"></span><b>TUCARI</b> <span>GAME</span></div>
+  <div class="sep"></div>
+  <nav class="menu"><a class="on">Início</a><a>Biblioteca</a><a>Loja</a><a>Emuladores</a></nav>
+  <div class="status">
+    <span class="pad"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/></svg><span class="dot"></span></span>
+    <svg viewBox="0 0 24 24"><path d="M2 8.5a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>
+    <span class="hora">21:08</span>
+    <span class="perfil"><span class="av"></span><b>Wellington</b></span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="ey">Continue de onde parou</div>
+  <h1>NO MAN'S SKY</h1>
+  <div class="sub">Sua próxima aventura começa aqui.</div>
+  <div class="acoes">
+    <button class="btn play"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg> Jogar</button>
+    <button class="btn ghost">Detalhes</button>
+  </div>
+  <div class="inst"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="15" cy="9.5" r="2"/></svg> Steam · Instalado</div>
+</div>
+
+<div class="baixo">
+  <div class="faixa-tt"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/></svg>Seus jogos</div>
+  <div class="jogos">
+    <div class="card foco">
+      <svg class="cover" viewBox="0 0 230 300" preserveAspectRatio="xMidYMid slice"><defs>
+        <filter id="bl"><feGaussianBlur stdDeviation="26"/></filter>
+        <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.82"/></linearGradient>
+      </defs><rect width="230" height="300" fill="#1a1240"/><circle cx="150" cy="70" r="90" fill="#8a5cff" opacity="0.9" filter="url(#bl)"/><circle cx="60" cy="210" r="80" fill="#35c0e0" opacity="0.6" filter="url(#bl)"/><circle cx="190" cy="240" r="70" fill="#e0559a" opacity="0.5" filter="url(#bl)"/><rect x="-40" y="0" width="120" height="300" fill="#ffffff" opacity="0.06" transform="skewX(-18)"/><rect width="230" height="300" fill="url(#vg)"/></svg>
+      <span class="plat">Steam</span><div class="ph"><span><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></span></div>
+      <div class="ctit">No Man's Sky</div>
+    </div><div class="card">
+      <svg class="cover" viewBox="0 0 230 300" preserveAspectRatio="xMidYMid slice"><defs>
+        <filter id="bl"><feGaussianBlur stdDeviation="26"/></filter>
+        <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.82"/></linearGradient>
+      </defs><rect width="230" height="300" fill="#2a0a10"/><circle cx="120" cy="80" r="95" fill="#ff7a2a" opacity="0.85" filter="url(#bl)"/><circle cx="60" cy="220" r="80" fill="#d81f3a" opacity="0.6" filter="url(#bl)"/><circle cx="200" cy="200" r="70" fill="#ffd27a" opacity="0.4" filter="url(#bl)"/><rect x="-40" y="0" width="120" height="300" fill="#ffffff" opacity="0.06" transform="skewX(-18)"/><rect width="230" height="300" fill="url(#vg)"/></svg>
+      <span class="plat">Steam</span>
+      <div class="ctit">Hades II</div>
+    </div><div class="card">
+      <svg class="cover" viewBox="0 0 230 300" preserveAspectRatio="xMidYMid slice"><defs>
+        <filter id="bl"><feGaussianBlur stdDeviation="26"/></filter>
+        <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.82"/></linearGradient>
+      </defs><rect width="230" height="300" fill="#0a1630"/><circle cx="120" cy="110" r="95" fill="#2f7fd0" opacity="0.7" filter="url(#bl)"/><circle cx="70" cy="40" r="60" fill="#7affff" opacity="0.4" filter="url(#bl)"/><circle cx="180" cy="240" r="80" fill="#3a3f8e" opacity="0.7" filter="url(#bl)"/><rect x="-40" y="0" width="120" height="300" fill="#ffffff" opacity="0.06" transform="skewX(-18)"/><rect width="230" height="300" fill="url(#vg)"/></svg>
+      <span class="plat">Steam</span>
+      <div class="ctit">Hollow Knight</div>
+    </div><div class="card">
+      <svg class="cover" viewBox="0 0 230 300" preserveAspectRatio="xMidYMid slice"><defs>
+        <filter id="bl"><feGaussianBlur stdDeviation="26"/></filter>
+        <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.82"/></linearGradient>
+      </defs><rect width="230" height="300" fill="#1c3a1e"/><circle cx="150" cy="70" r="90" fill="#8fd0ff" opacity="0.7" filter="url(#bl)"/><circle cx="70" cy="210" r="85" fill="#8fcf4e" opacity="0.7" filter="url(#bl)"/><circle cx="190" cy="250" r="70" fill="#ffd86a" opacity="0.6" filter="url(#bl)"/><rect x="-40" y="0" width="120" height="300" fill="#ffffff" opacity="0.06" transform="skewX(-18)"/><rect width="230" height="300" fill="url(#vg)"/></svg>
+      <span class="plat">Steam</span>
+      <div class="ctit">Stardew Valley</div>
+    </div><div class="card">
+      <svg class="cover" viewBox="0 0 230 300" preserveAspectRatio="xMidYMid slice"><defs>
+        <filter id="bl"><feGaussianBlur stdDeviation="26"/></filter>
+        <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.82"/></linearGradient>
+      </defs><rect width="230" height="300" fill="#2a2050"/><circle cx="90" cy="80" r="90" fill="#c89aff" opacity="0.8" filter="url(#bl)"/><circle cx="170" cy="200" r="85" fill="#ff6f9a" opacity="0.6" filter="url(#bl)"/><circle cx="60" cy="250" r="70" fill="#6fd0ff" opacity="0.5" filter="url(#bl)"/><rect x="-40" y="0" width="120" height="300" fill="#ffffff" opacity="0.06" transform="skewX(-18)"/><rect width="230" height="300" fill="url(#vg)"/></svg>
+      <span class="plat">Steam</span>
+      <div class="ctit">Celeste</div>
+    </div><div class="card">
+      <svg class="cover" viewBox="0 0 230 300" preserveAspectRatio="xMidYMid slice"><defs>
+        <filter id="bl"><feGaussianBlur stdDeviation="26"/></filter>
+        <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.82"/></linearGradient>
+      </defs><rect width="230" height="300" fill="#0e1c40"/><circle cx="120" cy="90" r="95" fill="#2f7fff" opacity="0.8" filter="url(#bl)"/><circle cx="180" cy="220" r="80" fill="#ff8a2a" opacity="0.6" filter="url(#bl)"/><circle cx="50" cy="210" r="70" fill="#45e0e0" opacity="0.5" filter="url(#bl)"/><rect x="-40" y="0" width="120" height="300" fill="#ffffff" opacity="0.06" transform="skewX(-18)"/><rect width="230" height="300" fill="url(#vg)"/></svg>
+      <span class="plat">Epic</span>
+      <div class="ctit">Rocket League</div>
+    </div>
+  </div>
+
+  <div class="atalhos">
+    <div class="tile t-steam"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="15" cy="9.5" r="2.4"/><circle cx="9.5" cy="14.5" r="1.7"/><path d="M7 14l5-3"/></svg></div><div class="tx"><h3>Steam</h3><p>Loja e biblioteca</p></div></div>
+    <div class="tile t-emu"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1.1"/><circle cx="18.5" cy="14" r="1.1"/></svg></div><div class="tx"><h3>Emuladores</h3><p>Seus clássicos</p></div></div>
+    <div class="tile t-apps"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17l9 5 9-5"/></svg></div><div class="tx"><h3>Instalar apps</h3><p>Expanda seu console</p></div></div>
+    <div class="tile t-cfg"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.5-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L17 3.2h-4L12.6 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.8h4l.4-2.8a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4z"/></svg></div><div class="tx"><h3>Configurações</h3><p>Do seu jeito</p></div></div>
+  </div>
+</div>
+
+<div class="rodape">
+  <div class="dica"><span class="b a">A</span> Selecionar</div>
+  <div class="dica"><span class="b b">B</span> Voltar</div>
+  <div class="dica"><span class="b y">Y</span> Buscar</div>
+  <div class="fim"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.5 7a8 8 0 1 0 11 0"/></svg> Desligar</div>
+</div>
+</body></html>
