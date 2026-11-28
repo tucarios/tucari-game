@@ -1,6 +1,6 @@
 # Config da ISO do Tucari Game (bootc-image-builder).
-# v1: cria um usuário padrão pra teste. Depois trocamos pelo nosso instalador/fluxo.
-[[customizations.user]]
-name = "tucari"
-password = "tucari"
-groups = ["wheel"]
+#
+# SEM credencial embutida (segurança): nada de usuário/senha fixos num repo
+# público — seria login conhecido em toda instalação. O usuário é criado
+# INTERATIVAMENTE na instalação (o instalador pergunta nome e senha).
+# Quando entrar o nosso instalador Tucari, ele cuida dessa etapa com a nossa cara.
