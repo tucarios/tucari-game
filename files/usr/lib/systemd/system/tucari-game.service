@@ -1,0 +1,16 @@
+[Unit]
+Description=Tucari Game — sessão de console (Gamescope + UI Tucari)
+After=systemd-user-sessions.service plymouth-quit-wait.service
+# ⚠ VALIDAR: no Bazzite a sessão roda como serviço de USUÁRIO com autologin.
+# Este é o esqueleto; alinhar com o mecanismo de autologin da imagem base.
+
+[Service]
+Type=simple
+User=tucari
+PAMName=login
+TTYPath=/dev/tty1
+ExecStart=/usr/bin/tucari-session
+Restart=always
+
+[Install]
+WantedBy=graphical.target

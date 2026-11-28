@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Sessão de console do Tucari Game: abre a NOSSA interface em tela cheia no
+# Gamescope (o mesmo compositor do Steam Deck) — baixa latência, FSR, por-jogo.
+# No lugar do Steam Big Picture, carregamos /usr/bin/tucari-ui.
+exec gamescope \
+  --steam \
+  --mangoapp \
+  --adaptive-sync \
+  -e -- /usr/bin/tucari-ui

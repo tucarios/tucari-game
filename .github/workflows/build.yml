@@ -1,0 +1,33 @@
+# Build automático da imagem Tucari Game e publicação no GHCR.
+# De graça no GitHub Actions. O cliente recebe updates atômicos via bootc.
+name: build-tucari-game
+on:
+  schedule:
+    - cron: "0 6 * * *"      # rebuild diário (pega patches de segurança da base)
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: tucari-game
+  REGISTRY: ghcr.io/${{ github.repository_owner }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build da imagem
+        run: podman build -t ${IMAGE_NAME}:latest .
+
+      - name: Login no GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Publicar
+        run: |
+          podman tag ${IMAGE_NAME}:latest ${REGISTRY}/${IMAGE_NAME}:latest
+          podman push ${REGISTRY}/${IMAGE_NAME}:latest

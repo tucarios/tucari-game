@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# ── A INTERFACE DO TUCARI GAME ──────────────────────────────────────────────
+# Aqui entra a nossa UI (a tela de console que já prototipamos).
+# Opções de implementação (a decidir): app nativo, ou webview/kiosk carregando
+# a UI web. A UI é quem chama Steam/Proton/emuladores por baixo.
+#
+# PLACEHOLDER p/ validar o fluxo boot->sessão: abre a UI web num kiosk.
+# (Trocar pela nossa app quando ela existir.)
+UI_URL="${TUCARI_UI_URL:-file:///usr/share/tucari-game/ui/index.html}"
+for b in cage-kiosk chromium chrome firefox; do
+  if command -v "$b" >/dev/null 2>&1; then
+    case "$b" in
+      chromium|chrome) exec "$b" --kiosk --app="$UI_URL" ;;
+      firefox) exec "$b" --kiosk "$UI_URL" ;;
+    esac
+  fi
+done
+echo "Tucari UI: nenhuma engine de UI encontrada (instalar no Containerfile)."; sleep 3

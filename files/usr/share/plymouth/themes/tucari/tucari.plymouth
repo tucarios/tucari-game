@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Tucari Game
+Description=Boot do Tucari Game — o Tuka ligando o console
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/tucari
+ScriptFile=/usr/share/plymouth/themes/tucari/tucari.script

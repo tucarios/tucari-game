@@ -1,0 +1,164 @@
+<meta charset="utf-8">
+<style>
+:root{
+  --bg:#070b16; --bg2:#0c1324; --card:#121c33; --card2:#16233f; --line:#223150;
+  --ink:#eaf1fb; --mut:#9aacc8; --mut2:#6f84a6;
+  --lar:#F47A20; --lar2:#ff9a44; --ciano:#35e6ea; --viol:#9a8bff;
+  --pronto:#39d98a; --aplicado:#35e6ea; --conceito:#9a8bff; --fazer:#8b97a1; --travado:#ff7a7a;
+  --maxw:1160px;
+}
+*{box-sizing:border-box;margin:0}
+body{background:
+   radial-gradient(1100px 600px at 82% -8%,#1a2448 0%,transparent 60%),
+   radial-gradient(800px 500px at 10% 110%,#2a1d4e55,transparent 60%),
+   var(--bg);
+  color:var(--ink);font-family:-apple-system,"Segoe UI","Noto Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:46px 22px 90px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.selo{width:54px;height:54px;border-radius:15px;background:#F5F3ED;padding:7px;display:grid;place-items:center;box-shadow:0 8px 24px #0007;flex:0 0 auto}
+.selo svg{width:100%;height:100%}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--ciano)}
+h1{font-size:clamp(28px,4.5vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin-top:4px}
+h1 span{color:var(--lar2)}
+.lede{color:var(--mut);max-width:62ch;margin-top:12px;font-size:16px}
+.lede b{color:var(--ink)}
+/* resumo */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:30px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.stat b{font-size:28px;font-weight:900;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mut);letter-spacing:.02em}
+.stat i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 4px;font-size:13px;color:var(--mut)}
+.legend .lg{display:inline-flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.c-pronto{background:var(--pronto)}.c-aplicado{background:var(--aplicado)}.c-conceito{background:var(--conceito)}.c-fazer{background:var(--fazer)}.c-travado{background:var(--travado)}
+section{margin-top:40px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;padding-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sec-h .fase{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ciano);font-weight:800}
+.sec-h h2{font-size:21px;margin:0;font-weight:800;letter-spacing:-.2px}
+.sec-h p{margin:0;color:var(--mut);font-size:14px;flex:1;min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:16px}
+.item{position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:15px 16px 15px 19px;overflow:hidden}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+.item.pronto::before{background:var(--pronto)}.item.aplicado::before{background:var(--aplicado)}.item.conceito::before{background:var(--conceito)}.item.fazer::before{background:var(--fazer)}.item.travado::before{background:var(--travado)}
+.item h3{margin:0 0 3px;font-size:15px;font-weight:700;letter-spacing:-.1px}
+.item p{margin:0;font-size:12.8px;color:var(--mut);line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;align-items:center}
+.pill{font-size:11px;font-weight:800;letter-spacing:.3px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.p-pronto{background:color-mix(in srgb,var(--pronto) 18%,transparent);color:var(--pronto)}
+.p-aplicado{background:color-mix(in srgb,var(--aplicado) 16%,transparent);color:var(--aplicado)}
+.p-conceito{background:color-mix(in srgb,var(--conceito) 18%,transparent);color:var(--conceito)}
+.p-fazer{background:#ffffff12;color:var(--mut)}
+.p-travado{background:color-mix(in srgb,var(--travado) 16%,transparent);color:var(--travado)}
+.effort{font-size:11px;color:var(--mut2);letter-spacing:.3px;display:inline-flex;align-items:center;gap:5px}
+.bars{display:inline-flex;gap:2px}
+.bars i{width:4px;height:11px;border-radius:1px;background:var(--line)}
+.bars.e1 i:nth-child(1),.bars.e2 i:nth-child(-n+2),.bars.e3 i{background:var(--mut)}
+.callout{margin-top:40px;background:linear-gradient(135deg,#17304f,#0b1324);border:1px solid var(--line);border-radius:16px;padding:24px 26px;position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#35e6ea33,transparent 70%)}
+.callout h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.callout .q{display:flex;align-items:flex-start;gap:10px;margin-top:10px;font-size:14px;color:var(--mut)}
+.callout .q b{color:var(--ciano);font-weight:900}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut2);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div class="selo"><svg viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg"><path d="M107 10 C60 14 24 52 24 104 c0 40 26 74 64 86 l0 -70 c-20 -6 -34 -24 -34 -46 c0 -28 22 -50 50 -50 z" fill="#132233"/><path d="M118 60 l96 -40 l-30 54 l34 -8 l-54 44 l-46 -10 z" fill="#F4A62A"/><circle cx="92" cy="92" r="13" fill="#2a9ec8"/></svg></div>
+    <div><div class="eyebrow">Roadmap vivo · atualizar sempre</div><h1>Tucari <span>Game</span> — Mapa do produto</h1></div>
+  </div>
+  <p class="lede"><b>Um console Linux para PCs</b> (base Fedora Atomic/Bazzite): liga e joga, tudo no controle, com a cara do Tucari. Este é o <b>roadmap e a lista de tarefas</b> — do que já desenhamos até a v1 na mão do jogador.</p>
+
+  <div class="summary" id="summary"></div>
+  <div class="legend">
+    <span class="lg"><span class="dot c-pronto"></span>Pronto</span>
+    <span class="lg"><span class="dot c-aplicado"></span>Decidido / no sistema</span>
+    <span class="lg"><span class="dot c-conceito"></span>Protótipo aprovado — falta implementar</span>
+    <span class="lg"><span class="dot c-fazer"></span>A fazer</span>
+    <span class="lg"><span class="dot c-travado"></span>Depende de algo</span>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="callout">
+    <h3>A régua de sucesso (nosso "pronto")</h3>
+    <div class="q"><b>1.</b> Uma criança navega sem ajuda?</div>
+    <div class="q"><b>2.</b> Um leigo instala um jogo?</div>
+    <div class="q"><b>3.</b> O controle funciona sem configurar?</div>
+    <div class="q"><b>4.</b> O sistema explica um problema sem terminal?</div>
+    <div class="q"><b>5.</b> A pessoa só liga e joga?</div>
+  </div>
+
+  <div class="foot"><span>Tucari Game · roadmap vivo</span><span>Liberdade de um PC · simplicidade de um console · personalidade do Tucari 🦜</span></div>
+</div>
+
+<script>
+const S={pronto:"Pronto",aplicado:"Decidido",conceito:"Protótipo",fazer:"A fazer",travado:"Travado"};
+const data=[
+ {fase:"Interface",nome:"Telas — protótipos aprovados",desc:"A cara do console, tudo no controle e em pt/en/es. HTML aprovado; falta virar app.",itens:[
+   {n:"Boot do Tuka + som",s:"conceito",e:3,d:"Animação do mascote ligando + som “Bem-vindo ao Refúgio”. Aprovado."},
+   {n:"Primeiro boot (wizard do Tuka)",s:"conceito",e:3,d:"Idioma → boas-vindas → controle → desempenho → pronto. 3 idiomas."},
+   {n:"Instalador Tucari (anti-Anaconda)",s:"conceito",e:3,d:"Escolhe disco → confirma → instala. Simples, estilo console. 3 idiomas."},
+   {n:"Home / console (tiles ricos)",s:"conceito",e:3,d:"Hero + carrossel de jogos + atalhos vivos. Aprovado."},
+   {n:"Tucari Store (loja de apps)",s:"conceito",e:2,d:"Discord/OBS/stream/mídia curados, botões ricos, 3 idiomas."},
+   {n:"Detalhe do jogo (estilo PS5)",s:"conceito",e:2,d:"Hero + compat honesta + conquistas + save na nuvem."},
+   {n:"v1 navegável (home↔store↔detalhe)",s:"conceito",e:2,d:"Protótipo clicável ligando as telas."},
+   {n:"Biblioteca (todos os jogos)",s:"conceito",e:2,d:"Steam/Epic/GOG/emuladores num grid só, com filtros e busca. Aprovado."},
+   {n:"Configurações (controle/tela/rede)",s:"fazer",e:2,d:"Tela de ajustes, tudo no controle — sem terminal."},
+   {n:"Logo oficial + mascote Tuka",s:"aplicado",e:1,d:"Marca aplicada em todas as telas. Assets prontos."},
+ ]},
+ {fase:"Fundação",nome:"Base técnica",desc:"Construir SOBRE base madura, não do zero. Atômico = nunca brica.",itens:[
+   {n:"Base = Fedora Atomic (Bazzite/uBlue)",s:"aplicado",e:1,d:"DECIDIDO (parecer). Update atômico+rollback = não brica. AMD/Intel/Nvidia."},
+   {n:"Esqueleto do repo (Containerfile + CI)",s:"conceito",e:2,d:"Fork uBlue + GitHub Actions → GHCR. Pronto pra push."},
+   {n:"Boot cego (Plymouth do Tuka)",s:"fazer",e:2,d:"Zero rastro de Linux/GRUB. Tema Plymouth com o Tuka."},
+   {n:"Sessão Gamescope → nossa UI",s:"fazer",e:3,d:"Abrir o tucari-ui no lugar do Steam Big Picture."},
+   {n:"tucari-ui (app real da interface)",s:"fazer",e:3,d:"A UI de verdade (nativo vs webview) que chama Steam/jogos."},
+   {n:"Build da imagem + rebase bootc",s:"fazer",e:2,d:"podman build → GHCR → bootc switch no cliente."},
+ ]},
+ {fase:"Fase 1",nome:"O console funciona (v1.0)",desc:"O mínimo que já é um videogame de verdade.",itens:[
+   {n:"Boot direto na interface",s:"fazer",e:2,d:"Liga e cai na UI, sem desktop."},
+   {n:"Navegação 100% no controle",s:"fazer",e:3,d:"Tudo no controle: config, wifi, loja, desligar."},
+   {n:"Configurar controles",s:"fazer",e:2,d:"Parear Xbox/PS/genérico, bateria, vibração, reordenar P1–P4 sem teclado."},
+   {n:"Steam integrada + biblioteca",s:"fazer",e:2,d:"Steam/Proton + biblioteca unificada."},
+   {n:"Áudio / rede / vídeo no controle",s:"fazer",e:2,d:"Ajustes essenciais sem teclado."},
+   {n:"Desligar / reiniciar",s:"fazer",e:1,d:"Pelo controle, simples."},
+ ]},
+ {fase:"Fase 2",nome:"Fica inteligente",desc:"O que diferencia de “mais uma distro”.",itens:[
+   {n:"Tucari Retro (emuladores 1 clique)",s:"fazer",e:3,d:"Instala e configura emulador como escolher um console."},
+   {n:"Ingestão de ROMs (pendrive→capas)",s:"conceito",e:3,d:"Escaneia ROMs do usuário, baixa capas, mesmo carrossel da Steam. (ROMs legais do usuário)"},
+   {n:"Badges 🟢🟡🔴 + “Preparar p/ jogar”",s:"fazer",e:3,d:"Compatibilidade honesta + 1 clique que configura (reversível)."},
+   {n:"Perfis de desempenho",s:"fazer",e:2,d:"Silencioso/Equilibrado/Máximo (via CachyOS/GameMode)."},
+   {n:"Saves + sync na nuvem",s:"fazer",e:2,d:"Inclusive de emulador. Continue de qualquer lugar."},
+   {n:"Update com recuperação",s:"aplicado",e:1,d:"Vem de graça da base atômica (rollback)."},
+   {n:"Menu Guia (overlay + forçar encerrar)",s:"fazer",e:3,d:"Botão Home a qualquer hora: volume/FPS/encerrar travado."},
+ ]},
+ {fase:"Fase 3",nome:"Experiência Tucari",desc:"O carinho que fideliza.",itens:[
+   {n:"Tuka interativo",s:"conceito",e:2,d:"Mensagens curtas/discretas/desativáveis."},
+   {n:"Perfis de jogador",s:"fazer",e:2,d:"Vários usuários, cada um com sua biblioteca."},
+   {n:"Conquistas (Steam + RetroAchievements)",s:"fazer",e:2,d:"Unificadas numa tela só."},
+   {n:"Personalização visual",s:"fazer",e:1,d:"Temas/wallpapers do console."},
+   {n:"Social opcional",s:"fazer",e:2,d:"Amigos, presença. Sempre opcional."},
+ ]},
+ {fase:"Lançamento",nome:"Hardware & estratégia (com o Wellington)",desc:"O campo de batalha real não é a UI, é o hardware.",itens:[
+   {n:"Rodar num mini PC alvo",s:"fazer",e:2,d:"Confirmar GPU/Wi-Fi/controle/HDMI áudio."},
+   {n:"Lista de hardware certificado",s:"fazer",e:2,d:"2-3 mini PCs homologados = compatibilidade vencível."},
+   {n:"Gamescope + Nvidia antiga",s:"fazer",e:2,d:"Ponto de atenção do Bazzite — testar."},
+   {n:"Autologin / sessão no Bazzite",s:"travado",e:2,d:"Alinhar com o mecanismo da versão atual da base."},
+   {n:"Org GitHub + push + Actions",s:"fazer",e:1,d:"Com o Wellington: cria a org → push → a nuvem gera a imagem."},
+   {n:"Estratégia: C engenharia + B foco",s:"aplicado",e:1,d:"Adapta a tudo (C); bandeira = console de sala/mini PC = caixa (B)."},
+ ]},
+];
+const counts={pronto:0,aplicado:0,conceito:0,fazer:0,travado:0};
+data.forEach(g=>g.itens.forEach(i=>counts[i.s]++));
+const total=Object.values(counts).reduce((a,b)=>a+b,0);
+document.getElementById('summary').innerHTML=
+ `<div class="stat"><b>${total}</b><span>itens no mapa</span></div>`+
+ [['conceito','Protótipos'],['aplicado','Decididos'],['fazer','A fazer'],['travado','Travados']]
+ .map(([k,l])=>`<div class="stat"><b><i class="c-${k}"></i>${counts[k]}</b><span>${l}</span></div>`).join('');
+document.getElementById('sections').innerHTML=data.map(g=>`
+ <section><div class="sec-h"><span class="fase">${g.fase}</span><h2>${g.nome}</h2><p>${g.desc}</p></div>
+ <div class="grid">${g.itens.map(i=>`
+  <div class="item ${i.s}"><h3>${i.n}</h3><p>${i.d}</p>
+   <div class="tags"><span class="pill p-${i.s}">${S[i.s]}</span>
+   <span class="effort"><span class="bars e${i.e}"><i></i><i></i><i></i></span>${['','leve','médio','pesado'][i.e]}</span></div>
+  </div>`).join('')}</div></section>`).join('');
+</script>
